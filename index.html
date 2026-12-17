@@ -8,7 +8,7 @@
 <meta name="claude:search" content="医学部4年次（2027年度）の授業時間割を、月ごと・週ごとにめくって見られる時間割アプリ風のページ。月〜土の1〜6限を角丸カードのグリッドで表示し、科目名とブロック番号、試験・再試・祝日・休業がひと目でわかる。カードをタップすると日付と時間の詳細が出る。試験日程だけを一覧にしたタブもあり、次の試験までの日数がわかる。すごい時間割のような大学の時間割アプリに似た見た目。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f1f6fd,#0f1622);--top:light-dark(#fff,#151e2c);--cell:light-dark(#fff,#1a2433);--ink:light-dark(#14233a,#e8eef8);--mut:light-dark(#6b7a90,#93a1b6);--blue:#2f7ff0;--lec:light-dark(#c9def9,#26446e);--lecInk:light-dark(#1b3352,#dce9fb);--prac:light-dark(#e3f3c4,#35481f);--exam:light-dark(#d6d0fa,#3a3470);--re:light-dark(#fbd6d6,#5a2a30);--ev:light-dark(#e6e9ee,#2a3240);--hol:light-dark(#fde4e4,#3d2226);--holInk:light-dark(#c62828,#ff9a9a)}
+:root{color-scheme:light dark;--c-B1:light-dark(#ffd2d2,#5c2a2e);--c-B2:light-dark(#cfe6ff,#1f3d5c);--c-B3:light-dark(#ffdcbd,#5c3a1c);--c-B4:light-dark(#fff0a8,#5a521c);--c-B5:light-dark(#ffd0e6,#5a2440);--c-B6:light-dark(#c4efe4,#1c4a42);--c-B7:light-dark(#e2d4ff,#3c2c66);--c-B8:light-dark(#dcf2b8,#3a4a1f);--c-B9:light-dark(#f6cff3,#552052);--c-B10:light-dark(#cdf3d3,#1f4a28);--c-B11:light-dark(#d3dcf6,#2a3558);--c-B12:light-dark(#ece0c8,#4a3f2c);--c-B13:light-dark(#ffe2d3,#5a3528);--c-img:light-dark(#d5d8ff,#2c3070);--c-soc:light-dark(#c9ecf5,#1d4250);--c-ebm:light-dark(#f3dcc9,#4f3a2a);--c-tut:light-dark(#e6e8ec,#2c333e);--c-prac:light-dark(#eaf5bf,#3d4a1c);--c-ev:light-dark(#eceff3,#283140);--bg:light-dark(#f1f6fd,#0f1622);--top:light-dark(#fff,#151e2c);--cell:light-dark(#fff,#1a2433);--ink:light-dark(#14233a,#e8eef8);--mut:light-dark(#6b7a90,#93a1b6);--blue:#2f7ff0;--lec:light-dark(#c9def9,#26446e);--lecInk:light-dark(#1b3352,#dce9fb);--prac:light-dark(#e3f3c4,#35481f);--exam:light-dark(#d6d0fa,#3a3470);--re:light-dark(#fbd6d6,#5a2a30);--ev:light-dark(#e6e9ee,#2a3240);--hol:light-dark(#fde4e4,#3d2226);--holInk:light-dark(#c62828,#ff9a9a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -51,10 +51,16 @@ main{max-width:760px;margin:auto;padding:8px 6px 40px}
 .card{border:0;border-radius:12px;background:var(--lec);color:var(--lecInk);padding:6px 3px 26px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:13px;line-height:1.35;overflow:hidden;word-break:break-all}
 .card span{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .card i{position:absolute;left:5px;right:5px;bottom:5px;background:light-dark(#fff,#0f1622cc);border-radius:99px;font-style:normal;font-size:12px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
-.card.prac{background:var(--prac);color:var(--ink)}
-.card.exam{background:var(--exam);color:var(--ink)}
-.card.re{background:var(--re);color:var(--ink)}
-.card.ev{background:var(--ev);color:var(--ink)}
+.card{background:var(--cc,var(--lec));color:var(--ink)}
+.card.prac{background-image:repeating-linear-gradient(135deg,#ffffff00 0 8px,light-dark(#ffffff70,#ffffff10) 8px 14px)}
+.card.exam{background:light-dark(#3b3aa8,#6d6cf0);color:#fff}
+.card.exam i{background:#fff;color:#3b3aa8;font-weight:900}
+.card.re{background:var(--cell);color:light-dark(#c62828,#ff9a9a);box-shadow:inset 0 0 0 2px currentColor}
+.card.re i{background:light-dark(#fde4e4,#4a2228);color:inherit;font-weight:900}
+.card.now{box-shadow:0 0 0 3px var(--blue);z-index:1}
+.card.now::before{content:"いま";position:absolute;top:4px;left:5px;font-size:10px;background:var(--blue);color:#fff;border-radius:6px;padding:0 5px}
+.weeks button.hx::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0464d;margin-left:6px;vertical-align:middle}
+.weeks .td{border-color:var(--blue);color:var(--blue)}
 .card.hol{background:var(--hol);color:var(--holInk);padding-bottom:6px}
 .card.off{background:light-dark(#e9edf2,#1c2533);color:var(--mut);padding-bottom:6px}
 .card.sat{background:var(--re);color:var(--ink);padding-bottom:6px}
@@ -109,20 +115,23 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const START=new Date(2027,0,25),END=new Date(2028,0,31);
 const months=[];for(let y=2027,m=0;y<2028||m<1;){months.push([y,m]);if(++m>11){m=0;y++}}
 const weeksOf=(y,m)=>{const r=[];for(let w=new Date(START);w<=END;w=add(w,7)){const s=add(w,5);if((w.getFullYear()==y&&w.getMonth()==m)||(s.getFullYear()==y&&s.getMonth()==m))r.push(w)}return r};
-function parse(v){
-  let m;
-  if(m=v.match(/^(B\d+|画像|社会) (本試|再試)$/))return{n:m[1]+(m[2]=='本試'?' 本試験':' 再試験'),p:m[2]=='本試'?'本試':'再試',k:m[2]=='本試'?'exam':'re'};
-  if(m=v.match(/^(.*)\((B\d+)\)$/))return{n:m[1],p:m[2],k:''};
-  if(/実習/.test(v))return{n:v=='集中実習'?'臨床修練前準備実習「集中実習」':v,p:'実習',k:'prac'};
-  if(/説明会|健康診断|防災|インフル|報告会|オリ/.test(v))return{n:v,p:'行事',k:'ev'};
-  return{n:v,p:'',k:''};
-}
 const today=iso(new Date());
 const BN={B1:'循環器',B2:'呼吸器',B3:'消化器',B4:'神経',B5:'血液・免疫・アレルギー',B6:'内分泌・代謝・腎・泌尿器',B7:'精神・心理・行動',B8:'運動器・形成',B9:'生殖・女性',B10:'感覚器・皮膚',B11:'臨床腫瘍',B12:'総合',B13:'小児・遺伝・加齢・老年',画像:'画像診断',社会:'社会医学'};
+const SH={'内分泌・代謝・腎・泌尿器':'内分泌・代謝・腎泌尿','小児・遺伝・加齢・老年':'小児・遺伝・老年','精神・心理・行動':'精神・心理','運動器・形成':'運動器・形成','臨床修練前準備実習':'準備実習','EBM・医療統計':'EBM・統計','病院総合防災訓練(仮)':'防災訓練','インフルエンザワクチン接種':'インフル接種','基礎医学修練海外留学報告会':'留学報告会','定期健康診断(仮)':'健康診断','共用試験説明会(仮)':'共用試験説明会','4年オリエンテーション':'4年オリ'};
+const CK=v=>/^画像/.test(v)?'img':/^社会/.test(v)?'soc':/EBM|臨床推論/.test(v)?'ebm':/チュートリアル/.test(v)?'tut':/実習/.test(v)?'prac':'ev';
+function parse(v){
+  let m;
+  if(m=v.match(/^(B\d+|画像|社会) (本試|再試)$/))return{n:m[1]+(m[2]=='本試'?' 本試験':' 再試験'),f:m[1]+' '+(m[2]=='本試'?'本試験':'再試験')+(BN[m[1]]?'（'+BN[m[1]]+'）':''),p:m[2]=='本試'?'本試験':'再試験',k:m[2]=='本試'?'exam':'re'};
+  if(m=v.match(/^(.*)\((B\d+)\)$/))return{n:SH[m[1]]||m[1],f:m[1]+'（'+m[2]+'）',p:m[2],c:m[2],k:''};
+  const c=CK(v);
+  if(c=='prac')return{n:v=='集中実習'?'集中実習':SH[v]||v,f:v=='集中実習'?'臨床修練前準備実習「集中実習」':v,p:'実習',c,k:'prac'};
+  if(c=='ev')return{n:SH[v]||v,f:v,p:'行事',c,k:''};
+  return{n:SH[v]||v,f:v,p:'',c,k:''};
+}
 const EX=[];
 for(const k of Object.keys(D).sort()){const [c,n]=D[k];
   for(let p=0;p<6;){let q=p;while(q+1<6&&c[q+1]&&c[q+1]===c[p])q++;const m=c[p]&&c[p].match(/^(B\d+|画像|社会) (本試|再試)$/);
-    if(m)EX.push({d:k,t:m[1]+' '+(m[2]=='本試'?'本試験':'再試験'),s:BN[m[1]],k:m[2]=='本試'?'exam':'re',tag:m[2]=='本試'?'本試':'再試',w:`${p+1}${q>p?'〜'+(q+1):''}限 ${T[p][0]}〜${T[q][1]}`});p=q+1}
+    if(m)EX.push({d:k,c:/^B/.test(m[1])?m[1]:m[1]=='画像'?'img':'soc',t:m[1]+' '+(m[2]=='本試'?'本試験':'再試験'),s:BN[m[1]],k:m[2]=='本試'?'exam':'re',tag:m[2]=='本試'?'本試':'再試',w:`${p+1}${q>p?'〜'+(q+1):''}限 ${T[p][0]}〜${T[q][1]}`});p=q+1}
   const b=n.match(/(CBT|OSCE)(本試|再試)?/);if(b)EX.push({d:k,t:b[1]+(b[2]=='再試'?' 再試験':' 本試験'),s:'共用試験（予定）',k:'big',tag:b[1],w:'時間は別途周知'})}
 const dt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 function renderEx(){
@@ -130,7 +139,7 @@ function renderEx(){
   if(nx){const n=Math.round((dt(nx.d)-now)/864e5),x=dt(nx.d);h+=`<div class="next"><small>次の試験</small><b>${esc(nx.t)}${nx.s?'（'+esc(nx.s)+'）':''}</b><span>${x.getMonth()+1}/${x.getDate()}（${W[(x.getDay()+6)%7]}）${esc(nx.w)}　${n==0?'今日':'あと'+n+'日'}</span></div>`}
   let cm='';
   for(const e of EX){const x=dt(e.d),mk=x.getFullYear()+'年'+(x.getMonth()+1)+'月';if(mk!=cm){cm=mk;h+=`<h3 class="mo">${mk}</h3>`}
-    h+=`<div class="er k-${e.k}${x<now?' past':''}"><time><b>${x.getMonth()+1}/${x.getDate()}</b><small>${W[(x.getDay()+6)%7]}曜</small></time><div><h4>${esc(e.t)}</h4><p>${esc(e.s||'')}${e.s?'・':''}${esc(e.w)}</p></div><i>${esc(e.tag)}</i></div>`}
+    h+=`<div class="er k-${e.k}${x<now?' past':''}" style="border-left:7px solid ${e.c?'var(--c-'+e.c+')':'var(--blue)'}"><time><b>${x.getMonth()+1}/${x.getDate()}</b><small>${W[(x.getDay()+6)%7]}曜</small></time><div><h4>${esc(e.t)}</h4><p>${esc(e.s||'')}${e.s?'・':''}${esc(e.w)}</p></div><i>${esc(e.tag)}</i></div>`}
   document.getElementById('ex').innerHTML=h;
 }
 let view=location.hash=='#exams'?'ex':'tt';
@@ -147,12 +156,14 @@ const t0=new Date();
 if(t0>=START&&t0<=add(END,6)){mi=months.findIndex(([y,m])=>y==t0.getFullYear()&&m==t0.getMonth());const ws=weeksOf(...months[mi]);wk=Math.max(0,ws.findIndex(w=>t0>=w&&t0<add(w,7)))}
 else if(sv&&months[sv[0]]){mi=sv[0];wk=sv[1]}
 const cards=[];
+const cur=(()=>{const n=new Date(),mm=n.getHours()*60+n.getMinutes();return T.findIndex(([a,b])=>{const f=s=>{const[h,m]=s.split(':');return h*60+ +m};return mm>=f(a)-10&&mm<=f(b)})})();
 function render(){
   const [y,m]=months[mi];const ws=weeksOf(y,m);if(wk>=ws.length)wk=0;
   try{localStorage.setItem('jw4',JSON.stringify([mi,wk]))}catch(e){}
   document.getElementById('title').textContent=y+'年 '+(m+1)+'月';
   document.getElementById('prev').disabled=mi==0;document.getElementById('next').disabled=mi==months.length-1;
-  document.getElementById('weeks').innerHTML=ws.map((w,i)=>{const s=add(w,5);return`<button aria-pressed="${i==wk}" data-i="${i}">${w.getMonth()+1}/${w.getDate()}〜${s.getMonth()+1}/${s.getDate()}</button>`}).join('');
+  const exd=new Set(EX.map(e=>e.d));const inR=t0>=START&&t0<add(END,7);
+  document.getElementById('weeks').innerHTML=`<button class="td" data-t="1">${inR?'今日':'最初へ'}</button>`+ws.map((w,i)=>{const s=add(w,5);const hx=[0,1,2,3,4,5].some(j=>exd.has(iso(add(w,j))));return`<button aria-pressed="${i==wk}" data-i="${i}"${hx?' class="hx" title="試験あり"':''}>${w.getMonth()+1}/${w.getDate()}〜${s.getMonth()+1}/${s.getDate()}</button>`}).join('');
   const mon=ws[wk];cards.length=0;
   let h='<div></div>';
   for(let d=0;d<6;d++){const x=add(mon,d);const out=x.getMonth()!=m;h+=`<div class="dh${iso(x)==today?' today':''}${out?' out':''}${d==5?' sat':''}"><b>${W[d]}</b><small>${x.getMonth()+1}/${x.getDate()}</small></div>`}
@@ -172,16 +183,17 @@ function render(){
     for(let p=0;p<6;){let q=p;while(q+1<6&&c[q+1]&&c[q+1]===c[p])q++;
       if(!c[p]){h+=`<div class="empty${out}" style="grid-column:${col};grid-row:${p+2}"></div>`;p++;continue}
       const o=parse(c[p]);const i=cards.push({x,p,q,o,note})-1;
-      h+=card(i,col,p+1,q+1,o.k+out,o.n,o.p);p=q+1}
+      const nw=k==today&&p<=cur&&cur<=q?' now':'';h+=card(i,col,p+1,q+1,o.k+out+nw,o.n,o.p,o.c);p=q+1}
   }
   document.getElementById('grid').innerHTML=h;
   const nl=document.getElementById('nl');nl.innerHTML=notes.map(([x,t])=>`<li><time>${x.getMonth()+1}/${x.getDate()}（${W[(x.getDay()+6)%7]}）</time>${esc(t)}</li>`).join('');
   document.getElementById('notes').hidden=!notes.length||view=='ex';
   document.querySelector('.weeks [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});
 }
-function card(i,col,a,b,cls,name,pill){
-  return`<button class="card ${cls}" data-c="${i}" style="grid-column:${col};grid-row:${a+1}/${b+2}"><span>${esc(name).replace(/\n/g,'<br>')}</span>${pill?`<i>${esc(pill)}</i>`:''}</button>`}
-document.getElementById('weeks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wk=+b.dataset.i;render()}});
+function card(i,col,a,b,cls,name,pill,c){
+  return`<button class="card ${cls}" data-c="${i}" style="grid-column:${col};grid-row:${a+1}/${b+2}${c?';--cc:var(--c-'+c+')':''}"><span>${esc(name).replace(/\n/g,'<br>')}</span>${pill?`<i>${esc(pill)}</i>`:''}</button>`}
+document.getElementById('weeks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){goToday();return}wk=+b.dataset.i;render()});
+function goToday(){if(t0>=START&&t0<add(END,7)){mi=months.findIndex(([y,m])=>y==t0.getFullYear()&&m==t0.getMonth());wk=Math.max(0,weeksOf(...months[mi]).findIndex(w=>t0>=w&&t0<add(w,7)))}else{mi=0;wk=0}render()}
 document.getElementById('prev').onclick=()=>{if(mi>0){mi--;wk=0;render()}};
 document.getElementById('next').onclick=()=>{if(mi<months.length-1){mi++;wk=0;render()}};
 addEventListener('keydown',e=>{if(!sheet.hidden||view=='ex')return;const n=weeksOf(...months[mi]).length;if(e.key=='ArrowRight'){if(wk<n-1)wk++;else if(mi<months.length-1){mi++;wk=0}render()}if(e.key=='ArrowLeft'){if(wk>0)wk--;else if(mi>0){mi--;wk=weeksOf(...months[mi]).length-1}render()}});
@@ -192,7 +204,7 @@ const sheet=document.getElementById('sheet');
 document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const c=cards[b.dataset.c];const x=c.x;
   const ds=`${x.getFullYear()}年${x.getMonth()+1}月${x.getDate()}日（${W[(x.getDay()+6)%7]}）`;
   if(c.full){sh.textContent=c.n;sd.textContent=ds;sn.textContent=c.note.replace(/【祝】[^\s　]+[\s　]*/,'');st.hidden=true}
-  else{sh.textContent=c.o.n;sd.textContent=`${ds}　${c.p+1}${c.q>c.p?'〜'+(c.q+1):''}限（${T[c.p][0]}〜${T[c.q][1]}）`;sn.textContent=c.note||'';st.hidden=!c.o.p;st.textContent=c.o.p}
+  else{sh.textContent=c.o.f||c.o.n;sd.textContent=`${ds}　${c.p+1}${c.q>c.p?'〜'+(c.q+1):''}限（${T[c.p][0]}〜${T[c.q][1]}）`;sn.textContent=c.note||'';st.hidden=!c.o.p;st.textContent=c.o.p}
   sheet.hidden=false;sc.focus()});
 const sh=document.getElementById('sh'),sd=document.getElementById('sd'),sn=document.getElementById('sn'),st=document.getElementById('st'),sc=document.getElementById('sc');
 const close=()=>{sheet.hidden=true};sc.onclick=close;sheet.onclick=e=>{if(e.target==sheet)close()};addEventListener('keydown',e=>{if(e.key=='Escape')close()});
